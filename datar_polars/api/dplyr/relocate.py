@@ -42,7 +42,6 @@ def _relocate(
     Returns:
         Tibble with columns relocated.
     """
-    gvars = _get_gvars(_data)
     all_columns = _data.collect_schema().names()
 
     if _before is not None and _after is not None:

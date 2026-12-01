@@ -5,7 +5,7 @@ See source https://github.com/tidyverse/dplyr/blob/master/R/filter.R
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Callable
 
 import polars as pl
 

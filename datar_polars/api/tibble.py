@@ -72,7 +72,6 @@ def _tibble(
 
     # Apply name repair to avoid data-dict key collisions.
     all_names = [name for name, _, _ in all_items]
-    arg_names = all_names[:len(args)]  # Original arg names for check_unique
     _repair_is_rename_list = (
         not isinstance(_name_repair, str)
         and not callable(_name_repair)

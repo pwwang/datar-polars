@@ -531,7 +531,6 @@ def _separate_col(val, n_pieces: int, sep: str, extra: str, fill: str):
     """Split one string value into a fixed-length list, respecting
     extra/fill strategies.  Returns a list of length n_pieces."""
     import re
-    import math
 
     if val is None or (isinstance(val, float) and math.isnan(val)):
         return [None] * n_pieces
