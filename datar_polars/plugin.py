@@ -15,9 +15,19 @@ if TYPE_CHECKING:
     from .polars import DataFrame
 
 
+# setup() may run more than once per process (datar.core.load_plugins runs it
+# on first import, and tests can call it again). Every call used to stack
+# another pl.Series.__getitem__ wrapper, so guard it.
+_SETUP_DONE = False
+
+
 @plugin.impl
 def setup():
     """Initialize the polars backend"""
+    global _SETUP_DONE
+    if _SETUP_DONE:
+        return
+
     import polars as pl
     from datar.core.options import add_option
 
@@ -35,6 +45,7 @@ def setup():
         return _original_series_getitem(self, key)
 
     pl.Series.__getitem__ = _patched_getitem
+    _SETUP_DONE = True
 
 
 @plugin.impl
