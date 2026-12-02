@@ -10,7 +10,7 @@ from functools import singledispatch
 import polars as pl
 from pipda import ReferenceAttr, ReferenceItem
 
-from .polars import DataFrame, Series
+from .polars import Series
 from .collections import Collection
 
 DEFAULT_COLUMN_PREFIX = "_VAR_"

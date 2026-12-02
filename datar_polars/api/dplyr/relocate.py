@@ -7,19 +7,11 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from datar.apis.dplyr import relocate, group_vars
+from datar.apis.dplyr import relocate
 
 from ...contexts import Context
 from ...tibble import Tibble, LazyTibble, reconstruct_tibble
 from ...utils import vars_select
-from ...common import setdiff, union, intersect
-
-
-def _get_gvars(data: Tibble) -> list:
-    """Get group variable names."""
-    if hasattr(data, "_datar") and data._datar.get("groups") is not None:
-        return list(data._datar["groups"])
-    return []
 
 
 @relocate.register((Tibble, LazyTibble), context=Context.SELECT, backend="polars")
