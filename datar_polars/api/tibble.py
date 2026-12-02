@@ -9,7 +9,6 @@ from __future__ import annotations
 
 from typing import Any, Callable, Optional
 
-import numpy as np
 import polars as pl
 
 from datar.core.names import repair_names
@@ -33,8 +32,8 @@ from pipda import ReferenceAttr, ReferenceItem
 
 from ..contexts import Context
 from ..tibble import Tibble, LazyTibble, reconstruct_tibble, as_tibble as _as_tibble
-from ..common import is_scalar, setdiff, union
-from ..utils import name_of, vars_select, replace_na_with_none
+from ..common import is_scalar, setdiff
+from ..utils import name_of, replace_na_with_none
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -72,7 +71,6 @@ def _tibble(
 
     # Apply name repair to avoid data-dict key collisions.
     all_names = [name for name, _, _ in all_items]
-    arg_names = all_names[:len(args)]  # Original arg names for check_unique
     _repair_is_rename_list = (
         not isinstance(_name_repair, str)
         and not callable(_name_repair)

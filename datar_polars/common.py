@@ -41,8 +41,6 @@ def is_scalar(x: Any) -> bool:
 
 def is_null(x: Any) -> Any:
     """Check if values are null"""
-    import polars as pl
-
     if isinstance(x, pl.Series):
         return x.is_null()
     if isinstance(x, pl.DataFrame):

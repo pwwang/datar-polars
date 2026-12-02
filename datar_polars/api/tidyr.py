@@ -7,16 +7,15 @@ expand_grid, nesting, crossing, separate_rows, hoist, full_seq, uncount.
 
 from __future__ import annotations
 
-from typing import Any, Callable, Iterable, Mapping, Optional, Union
+from typing import Any, Mapping, Optional, Union
 import itertools
 import re
 import math
 
 import polars as pl
-import numpy as np
 
 from datar.core.names import repair_names
-from datar.core.utils import arg_match, logger
+from datar.core.utils import arg_match
 from datar.apis.tidyr import (
     drop_na,
     replace_na,
@@ -41,12 +40,10 @@ from datar.apis.tidyr import (
     separate_rows,
     uncount,
 )
-from pipda import register_verb
 
 from ..contexts import Context
 from ..tibble import Tibble, LazyTibble, reconstruct_tibble, to_eager, as_tibble
 from ..collections import Collection
-from ..common import is_scalar, setdiff, union, intersect
 from ..utils import (
     vars_select,
     to_series,
@@ -55,7 +52,6 @@ from ..utils import (
     replace_na_with_none,
 )
 from .base.seq import _seq_obj
-from ..polars import DataFrame
 
 
 # polars 2.0 dropped dtype strings; these are the ones users write for name columns
@@ -285,7 +281,7 @@ def _pivot_longer(
     values_transform=None,
 ) -> Tibble:
     """Pivot data from wide to long format."""
-    from ..collections import Collection, Inverted, Negated
+    from ..collections import Collection
 
     all_columns = _data.collect_schema().names()
     # Resolve cols to column names.
@@ -531,7 +527,6 @@ def _separate_col(val, n_pieces: int, sep: str, extra: str, fill: str):
     """Split one string value into a fixed-length list, respecting
     extra/fill strategies.  Returns a list of length n_pieces."""
     import re
-    import math
 
     if val is None or (isinstance(val, float) and math.isnan(val)):
         return [None] * n_pieces
